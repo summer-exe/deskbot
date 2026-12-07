@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1.77778in" height="1.33333in" viewBox="0 0 160 120">
+  <g id="icon">
+   <rect x="0" y="0" width="160" height="120" rx="8" fill="#4a4a4a" stroke="#0d3c66" stroke-width="2"/>
+   <line x1="40" y1="100" x2="40" y2="120" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector0pin" cx="40" cy="100" r="5" fill="#c9a227"/>
+   <line x1="120" y1="100" x2="120" y2="120" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector1pin" cx="120" cy="100" r="5" fill="#c9a227"/>
+  </g>
+</svg>

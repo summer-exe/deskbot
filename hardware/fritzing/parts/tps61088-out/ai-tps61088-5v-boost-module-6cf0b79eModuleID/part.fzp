@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.8" moduleId="ai-tps61088-5v-boost-module-6cf0b79eModuleID">
+ <version>1</version>
+ <author>AI (fzkit)</author>
+ <date>2026-09-06</date>
+ <title>TPS61088 5V Boost Module</title>
+ <label>BOOST</label>
+ <date>2026-10-01</date>
+ <tags>
+  <tag>tps61088</tag>
+  <tag>boost</tag>
+  <tag>5v</tag>
+  <tag>mi yu koung</tag>
+ </tags>
+ <properties>
+  <property name="family">boost converter</property>
+  <property name="output">5V</property>
+  <property name="chip">TPS61088</property>
+ </properties>
+ <description>Small AliExpress TPS61088 5V boost module (MI YU KOUNG style). VIN from LiPo, 5V out for PCA9685 servo rail only.</description>
+ <views>
+  <iconView>
+   <layers image="icon/tps61088-5v-boost-module.svg"/>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/tps61088-5v-boost-module.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/tps61088-5v-boost-module.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/tps61088-5v-boost-module.svg">
+    <layer layerId="copper0"/>
+    <layer layerId="silkscreen"/>
+    <layer layerId="outline"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="VIN-" type="male">
+   <description>Battery GND / VIN-</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector0pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector0pad"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="VIN+" type="male">
+   <description>Battery positive / VIN+</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector1pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector1pad"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector2" name="5V" type="male">
+   <description>Regulated 5V output</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector2pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector2pin" terminalId="connector2terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector2pad"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector3" name="GND" type="male">
+   <description>Output GND</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector3pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector3pin" terminalId="connector3terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector3pad"/>
+    </pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

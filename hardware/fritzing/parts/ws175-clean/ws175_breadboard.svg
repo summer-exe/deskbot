@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+  <g id="breadboard">
+    <!-- Board silhouette (circular AMOLED module) -->
+    <circle cx="180" cy="170" r="155" fill="#1a1a1a" stroke="#0d3c66" stroke-width="4"/>
+    <circle cx="180" cy="170" r="148" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+
+    <!-- AMOLED display bezel + active area -->
+    <circle cx="180" cy="155" r="105" fill="#0b0b0b" stroke="#444" stroke-width="3"/>
+    <circle cx="180" cy="155" r="92" fill="#111827"/>
+    <!-- subtle screen highlight -->
+    <ellipse cx="150" cy="125" rx="40" ry="22" fill="#1f2937" opacity="0.55"/>
+
+    <!-- Title block on lower arc of board -->
+    <rect x="70" y="250" width="220" height="52" rx="8" fill="#111111" stroke="#333" stroke-width="1.5"/>
+    <text x="180" y="270" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
+          font-size="15" font-weight="700" fill="#e5e7eb">WS ESP32-S3</text>
+    <text x="180" y="290" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
+          font-size="13" font-weight="700" fill="#93c5fd">AMOLED 1.75-G</text>
+
+    <!-- Small status LEDs -->
+    <circle cx="95" cy="70" r="5" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
+    <circle cx="265" cy="70" r="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>
+
+    <!-- USB-C hint on top -->
+    <rect x="155" y="28" width="50" height="14" rx="3" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+
+    <!-- Header rail -->
+    <rect x="10" y="372" width="340" height="36" rx="4" fill="#222" stroke="#444" stroke-width="1.5"/>
+
+    <!-- Pin labels -->
+    <g font-family="Droid Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#d1d5db" text-anchor="middle">
+      <text x="30" y="368">BAT+</text>
+      <text x="80" y="368">BAT-</text>
+      <text x="130" y="368">VBUS</text>
+      <text x="180" y="368">GND</text>
+      <text x="230" y="368">3V3</text>
+      <text x="280" y="368">SDA</text>
+      <text x="330" y="368">SCL</text>
+    </g>
+
+    <!-- Connectors (unchanged positions) -->
+    <circle id="connector0pin" cx="30" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector0terminal" cx="30" cy="400" r="4" fill="none"/>
+    <circle id="connector1pin" cx="80" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector1terminal" cx="80" cy="400" r="4" fill="none"/>
+    <circle id="connector2pin" cx="130" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector2terminal" cx="130" cy="400" r="4" fill="none"/>
+    <circle id="connector3pin" cx="180" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector3terminal" cx="180" cy="400" r="4" fill="none"/>
+    <circle id="connector4pin" cx="230" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector4terminal" cx="230" cy="400" r="4" fill="none"/>
+    <circle id="connector5pin" cx="280" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector5terminal" cx="280" cy="400" r="4" fill="none"/>
+    <circle id="connector6pin" cx="330" cy="400" r="8" fill="#d4af37" stroke="#333" stroke-width="1"/>
+    <circle id="connector6terminal" cx="330" cy="400" r="4" fill="none"/>
+  </g>
+</svg>

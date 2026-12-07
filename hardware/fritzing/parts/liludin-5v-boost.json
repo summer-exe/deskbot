@@ -1,0 +1,39 @@
+{
+  "title": "Liludin 5V 3A Boost Module",
+  "label": "BOOST",
+  "family": "boost converter",
+  "tags": ["liludin", "boost", "5v", "3a", "aliexpress", "1005008585685142"],
+  "description": "Liludin fixed 5V/3A DC-DC boost (AliExpress 1005008585685142). Green mini PCB, 4 corner pads IN-/IN+/OUT-/OUT+. LiPo in → 5V out for PCA9685 servo rail only.",
+  "properties": {
+    "output": "5V fixed",
+    "current": "3A",
+    "vendor": "Liludin",
+    "item": "1005008585685142"
+  },
+  "pins": [
+    { "name": "IN-", "type": "male", "description": "Battery negative / IN-" },
+    { "name": "IN+", "type": "male", "description": "Battery positive / IN+" },
+    { "name": "OUT+", "type": "male", "description": "Regulated 5V output / OUT+" },
+    { "name": "OUT-", "type": "male", "description": "Output ground / OUT-" }
+  ],
+  "geometry": {
+    "breadboard": {
+      "w": 200,
+      "h": 110,
+      "color": "#2d6b3a",
+      "pins": [[22, 22], [22, 88], [178, 88], [178, 22]]
+    },
+    "schematic": {
+      "w": 160,
+      "h": 100,
+      "pins": [[20, 30], [20, 70], [140, 30], [140, 70]]
+    },
+    "pcb": {
+      "w": 120,
+      "h": 80,
+      "padD": 14,
+      "holeD": 5,
+      "pins": [[18, 18], [18, 62], [102, 62], [102, 18]]
+    }
+  }
+}

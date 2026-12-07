@@ -1,0 +1,17 @@
+{
+  "title": "Qi RX 5W 5V out",
+  "label": "QIRX",
+  "family": "power",
+  "tags": ["qi", "wireless", "charger"],
+  "description": "Qi wireless receiver coil module, regulated 5V output. Mount under robot base. Feed VBUS via ideal diode — never BAT+.",
+  "properties": { "output": "5V", "power": "~5W" },
+  "pins": [
+    { "name": "5V", "type": "male" },
+    { "name": "GND", "type": "male" }
+  ],
+  "geometry": {
+    "breadboard": { "w": 160, "h": 120, "color": "#4a4a4a", "pins": [[40,100],[120,100]] },
+    "schematic":  { "w": 100, "h": 70, "pins": [[20,35],[80,35]] },
+    "pcb":        { "w": 90, "h": 60, "padD": 12, "holeD": 4, "pins": [[25,40],[65,40]] }
+  }
+}

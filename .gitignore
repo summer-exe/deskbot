@@ -1,0 +1,11 @@
+# secrets: never commit
+secrets.h
+ntfy_topic.txt
+ntfy_topic.h
+.env
+# build output
+build/
+*.bin
+*.elf
+*.map
+.DS_Store

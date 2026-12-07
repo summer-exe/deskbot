@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3.11111in" height="1.77778in" viewBox="0 0 280 160">
+  <g id="breadboard">
+   <rect x="0" y="0" width="280" height="160" rx="8" fill="#222222" stroke="#0d3c66" stroke-width="2"/>
+   <line x1="30" y1="140" x2="30" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector0pin" cx="30" cy="140" r="5" fill="#c9a227"/>
+   <line x1="70" y1="140" x2="70" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector1pin" cx="70" cy="140" r="5" fill="#c9a227"/>
+   <line x1="110" y1="140" x2="110" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector2pin" cx="110" cy="140" r="5" fill="#c9a227"/>
+   <line x1="150" y1="140" x2="150" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector3pin" cx="150" cy="140" r="5" fill="#c9a227"/>
+   <line x1="190" y1="140" x2="190" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector4pin" cx="190" cy="140" r="5" fill="#c9a227"/>
+   <line x1="230" y1="140" x2="230" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector5pin" cx="230" cy="140" r="5" fill="#c9a227"/>
+   <line x1="270" y1="140" x2="270" y2="160" stroke="#c9a227" stroke-width="2.5"/>
+   <circle id="connector6pin" cx="270" cy="140" r="5" fill="#c9a227"/>
+  </g>
+</svg>

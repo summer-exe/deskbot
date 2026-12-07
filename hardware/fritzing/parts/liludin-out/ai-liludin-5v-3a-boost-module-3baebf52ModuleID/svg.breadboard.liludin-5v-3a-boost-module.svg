@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2.22222in" height="1.22222in" viewBox="0 0 200 110">
+  <g id="breadboard">
+    <!-- PCB body -->
+    <rect x="0" y="0" width="200" height="110" rx="4" fill="#2f6b3f" stroke="#1e4a2a" stroke-width="2"/>
+    <rect x="8" y="8" width="184" height="94" rx="2" fill="#347546"/>
+
+    <!-- faint copper pour hints -->
+    <rect x="14" y="14" width="40" height="28" rx="2" fill="#2a6338" opacity="0.55"/>
+    <rect x="146" y="14" width="40" height="28" rx="2" fill="#2a6338" opacity="0.55"/>
+    <rect x="14" y="68" width="40" height="28" rx="2" fill="#2a6338" opacity="0.55"/>
+    <rect x="146" y="68" width="40" height="28" rx="2" fill="#2a6338" opacity="0.55"/>
+
+    <!-- large shielded inductor (near IN / left, matching real module mass) -->
+    <rect x="48" y="28" width="52" height="52" rx="3" fill="#8a8e93" stroke="#5c6066" stroke-width="1.5"/>
+    <rect x="52" y="32" width="44" height="44" rx="2" fill="#9aa0a6"/>
+    <text x="74" y="58" text-anchor="middle" fill="#3a3d42" font-family="DejaVu Sans,Arial" font-size="11" font-weight="700">2R2</text>
+
+    <!-- dual SS54 Schottky packages -->
+    <rect x="108" y="58" width="22" height="12" rx="1" fill="#1a1a1a" stroke="#333" stroke-width="0.8"/>
+    <rect x="108" y="74" width="22" height="12" rx="1" fill="#1a1a1a" stroke="#333" stroke-width="0.8"/>
+    <text x="119" y="67" text-anchor="middle" fill="#bbb" font-family="DejaVu Sans,Arial" font-size="5">SS54</text>
+    <text x="119" y="83" text-anchor="middle" fill="#bbb" font-family="DejaVu Sans,Arial" font-size="5">SS54</text>
+
+    <!-- XR2981H-class IC -->
+    <rect x="108" y="28" width="28" height="22" rx="1.5" fill="#111" stroke="#333" stroke-width="0.8"/>
+    <circle cx="112" cy="32" r="1.2" fill="#444"/>
+    <text x="122" y="42" text-anchor="middle" fill="#ddd" font-family="DejaVu Sans,Arial" font-size="5.5">XR2981</text>
+
+    <!-- beige MLCC caps on OUT side -->
+    <rect x="152" y="40" width="10" height="22" rx="1" fill="#c4a574" stroke="#8a7048" stroke-width="0.7"/>
+    <rect x="166" y="40" width="10" height="22" rx="1" fill="#c4a574" stroke="#8a7048" stroke-width="0.7"/>
+
+    <!-- small 000 jumper near IN -->
+    <rect x="38" y="18" width="12" height="6" rx="0.8" fill="#1a1a1a"/>
+    <text x="44" y="23" text-anchor="middle" fill="#ccc" font-family="DejaVu Sans,Arial" font-size="4">000</text>
+
+    <!-- silkscreen pad labels (Tony-confirmed) -->
+    <text x="36" y="18" text-anchor="middle" fill="#f5f5f5" font-family="DejaVu Sans,Arial" font-size="8" font-weight="600">IN−</text>
+    <text x="36" y="102" text-anchor="middle" fill="#ffe08a" font-family="DejaVu Sans,Arial" font-size="8" font-weight="600">IN+</text>
+    <text x="164" y="102" text-anchor="middle" fill="#ffb4b4" font-family="DejaVu Sans,Arial" font-size="8" font-weight="600">OUT+</text>
+    <text x="164" y="18" text-anchor="middle" fill="#f5f5f5" font-family="DejaVu Sans,Arial" font-size="8" font-weight="600">OUT−</text>
+
+    <!-- corner pads with through-holes (connector centers) -->
+    <!-- IN- top-left -->
+    <rect x="12" y="12" width="20" height="20" rx="2" fill="#c0c4c8" stroke="#8a8e92" stroke-width="1"/>
+    <circle cx="22" cy="22" r="7" fill="#d8dce0" stroke="#6a6e72" stroke-width="1"/>
+    <circle id="connector0pin" cx="22" cy="22" r="3.2" fill="#1a1a1a"/>
+    <!-- IN+ bottom-left -->
+    <rect x="12" y="78" width="20" height="20" rx="2" fill="#c0c4c8" stroke="#8a8e92" stroke-width="1"/>
+    <circle cx="22" cy="88" r="7" fill="#d8dce0" stroke="#6a6e72" stroke-width="1"/>
+    <circle id="connector1pin" cx="22" cy="88" r="3.2" fill="#1a1a1a"/>
+    <!-- OUT+ bottom-right -->
+    <rect x="168" y="78" width="20" height="20" rx="2" fill="#c0c4c8" stroke="#8a8e92" stroke-width="1"/>
+    <circle cx="178" cy="88" r="7" fill="#d8dce0" stroke="#6a6e72" stroke-width="1"/>
+    <circle id="connector2pin" cx="178" cy="88" r="3.2" fill="#1a1a1a"/>
+    <!-- OUT- top-right -->
+    <rect x="168" y="12" width="20" height="20" rx="2" fill="#c0c4c8" stroke="#8a8e92" stroke-width="1"/>
+    <circle cx="178" cy="22" r="7" fill="#d8dce0" stroke="#6a6e72" stroke-width="1"/>
+    <circle id="connector3pin" cx="178" cy="22" r="3.2" fill="#1a1a1a"/>
+  </g>
+</svg>

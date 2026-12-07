@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.8" moduleId="ai-qi-tx-desk-pad-5w-57df5bfcModuleID">
+ <version>1</version>
+ <author>AI (fzkit)</author>
+ <date>2026-09-06</date>
+ <title>Qi TX desk pad 5W</title>
+ <label>QITX</label>
+ <date>2026-09-30</date>
+ <tags>
+  <tag>qi</tag>
+  <tag>wireless</tag>
+  <tag>charger</tag>
+ </tags>
+ <properties>
+  <property name="family">power</property>
+  <property name="power">~5W</property>
+ </properties>
+ <description>Qi transmitter charging pad on the desk. Robot parks on top. No electrical ties into the robot sketch except magnetic coupling.</description>
+ <views>
+  <iconView>
+   <layers image="icon/qi-tx-desk-pad-5w.svg"/>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/qi-tx-desk-pad-5w.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/qi-tx-desk-pad-5w.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/qi-tx-desk-pad-5w.svg">
+    <layer layerId="copper0"/>
+    <layer layerId="silkscreen"/>
+    <layer layerId="outline"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="VIN" type="male">
+   <description>VIN</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector0pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector0pad"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="GND" type="male">
+   <description>GND</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector1pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector1pad"/>
+    </pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

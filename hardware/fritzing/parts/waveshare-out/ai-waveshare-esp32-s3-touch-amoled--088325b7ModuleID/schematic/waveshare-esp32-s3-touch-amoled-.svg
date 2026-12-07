@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2.22222in" height="1.55556in" viewBox="0 0 200 140">
+  <g id="schematic">
+   <rect x="0" y="0" width="200" height="140" fill="none" stroke="#000000" stroke-width="2"/>
+   <line x1="20" y1="0" x2="20" y2="30" stroke="#000000" stroke-width="2"/>
+   <circle id="connector0pin" cx="20" cy="30" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector0terminal" cx="20" cy="30" r="1.2" fill="#000000"/>
+   <text x="26" y="42" font-family="Noto Sans" font-size="10">BAT+</text>
+   <line x1="20" y1="0" x2="20" y2="50" stroke="#000000" stroke-width="2"/>
+   <circle id="connector1pin" cx="20" cy="50" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector1terminal" cx="20" cy="50" r="1.2" fill="#000000"/>
+   <text x="26" y="62" font-family="Noto Sans" font-size="10">BAT-</text>
+   <line x1="20" y1="0" x2="20" y2="70" stroke="#000000" stroke-width="2"/>
+   <circle id="connector2pin" cx="20" cy="70" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector2terminal" cx="20" cy="70" r="1.2" fill="#000000"/>
+   <text x="26" y="82" font-family="Noto Sans" font-size="10">3V3</text>
+   <line x1="20" y1="140" x2="20" y2="90" stroke="#000000" stroke-width="2"/>
+   <circle id="connector3pin" cx="20" cy="90" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector3terminal" cx="20" cy="90" r="1.2" fill="#000000"/>
+   <text x="26" y="84" font-family="Noto Sans" font-size="10">GND</text>
+   <line x1="180" y1="0" x2="180" y2="40" stroke="#000000" stroke-width="2"/>
+   <circle id="connector4pin" cx="180" cy="40" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector4terminal" cx="180" cy="40" r="1.2" fill="#000000"/>
+   <text x="186" y="52" font-family="Noto Sans" font-size="10">SDA</text>
+   <line x1="180" y1="0" x2="180" y2="70" stroke="#000000" stroke-width="2"/>
+   <circle id="connector5pin" cx="180" cy="70" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector5terminal" cx="180" cy="70" r="1.2" fill="#000000"/>
+   <text x="186" y="82" font-family="Noto Sans" font-size="10">SCL</text>
+   <line x1="180" y1="140" x2="180" y2="100" stroke="#000000" stroke-width="2"/>
+   <circle id="connector6pin" cx="180" cy="100" r="3" fill="none" stroke="#000000" stroke-width="1.5"/>
+   <circle id="connector6terminal" cx="180" cy="100" r="1.2" fill="#000000"/>
+   <text x="186" y="94" font-family="Noto Sans" font-size="10">GPIO16</text>
+  </g>
+</svg>

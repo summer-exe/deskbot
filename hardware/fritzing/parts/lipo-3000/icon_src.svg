@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="252" viewBox="0 0 135 252">
+  <!-- Generic soft-pouch LiPo icon -->
+  <g id="icon">
+    <rect x="9" y="12" width="117" height="228" rx="8" fill="#9E9E9E" stroke="#757575" stroke-width="1.2"/>
+    <rect x="14" y="18" width="107" height="216" rx="6" fill="#BDBDBD"/>
+    <rect x="14" y="18" width="107" height="34" rx="6" fill="#F5C518"/>
+    <line x1="14" y1="52" x2="121" y2="52" stroke="#C49D0B" stroke-width="1"/>
+    <text x="67.5" y="96" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
+          font-size="12" font-weight="700" fill="#424242">LiPo 3.7V</text>
+    <text x="67.5" y="118" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
+          font-size="14" font-weight="700" fill="#424242">3000mAh</text>
+    <text x="67.5" y="137" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
+          font-size="10" font-weight="700" fill="#555555">1S 3.7V</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "title": "Qi TX desk pad 5W",
+  "label": "QITX",
+  "family": "power",
+  "tags": ["qi", "wireless", "charger"],
+  "description": "Qi transmitter charging pad on the desk. Robot parks on top. No electrical ties into the robot sketch except magnetic coupling.",
+  "properties": { "power": "~5W" },
+  "pins": [
+    { "name": "VIN", "type": "male" },
+    { "name": "GND", "type": "male" }
+  ],
+  "geometry": {
+    "breadboard": { "w": 200, "h": 140, "color": "#1a5f9e", "pins": [[50,120],[150,120]] },
+    "schematic":  { "w": 120, "h": 80, "pins": [[30,40],[90,40]] },
+    "pcb":        { "w": 100, "h": 70, "padD": 12, "holeD": 4, "pins": [[30,50],[70,50]] }
+  }
+}

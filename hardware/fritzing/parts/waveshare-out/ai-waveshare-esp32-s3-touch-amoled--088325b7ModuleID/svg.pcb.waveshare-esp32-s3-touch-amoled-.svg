@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1.77778in" height="1.11111in" viewBox="0 0 160 100">
+  <g id="silkscreen">
+   <circle cx="20" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="45" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="70" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="95" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="120" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="145" cy="80" r="2" fill="#ffffff"/>
+   <circle cx="80" cy="20" r="2" fill="#ffffff"/>
+   <rect x="1" y="1" width="158" height="98" fill="none" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <g id="outline">
+   <rect x="0" y="0" width="160" height="100" fill="none" stroke="#000000" stroke-width="1"/>
+  </g>
+  <g id="copper0">
+   <circle id="connector0pad" cx="20" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector1pad" cx="45" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector2pad" cx="70" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector3pad" cx="95" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector4pad" cx="120" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector5pad" cx="145" cy="80" r="6" fill="#f7bd13"/>
+   <circle id="connector6pad" cx="80" cy="20" r="6" fill="#f7bd13"/>
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="1.0.8" moduleId="ai-qi-rx-5w-5v-out-caeb24c4ModuleID">
+ <version>1</version>
+ <author>AI (fzkit)</author>
+ <date>2026-09-06</date>
+ <title>Qi RX 5W 5V out</title>
+ <label>QIRX</label>
+ <date>2026-09-30</date>
+ <tags>
+  <tag>qi</tag>
+  <tag>wireless</tag>
+  <tag>charger</tag>
+ </tags>
+ <properties>
+  <property name="family">power</property>
+  <property name="output">5V</property>
+  <property name="power">~5W</property>
+ </properties>
+ <description>Qi wireless receiver coil module, regulated 5V output. Mount under robot base. Feed VBUS via ideal diode — never BAT+.</description>
+ <views>
+  <iconView>
+   <layers image="icon/qi-rx-5w-5v-out.svg"/>
+  </iconView>
+  <breadboardView>
+   <layers image="breadboard/qi-rx-5w-5v-out.svg">
+    <layer layerId="breadboard"/>
+   </layers>
+  </breadboardView>
+  <schematicView>
+   <layers image="schematic/qi-rx-5w-5v-out.svg">
+    <layer layerId="schematic"/>
+   </layers>
+  </schematicView>
+  <pcbView>
+   <layers image="pcb/qi-rx-5w-5v-out.svg">
+    <layer layerId="copper0"/>
+    <layer layerId="silkscreen"/>
+    <layer layerId="outline"/>
+   </layers>
+  </pcbView>
+ </views>
+ <connectors>
+  <connector id="connector0" name="5V" type="male">
+   <description>5V</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector0pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector0pin" terminalId="connector0terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector0pad"/>
+    </pcbView>
+   </views>
+  </connector>
+  <connector id="connector1" name="GND" type="male">
+   <description>GND</description>
+   <views>
+    <breadboardView>
+     <p layer="breadboard" svgId="connector1pin"/>
+    </breadboardView>
+    <schematicView>
+     <p layer="schematic" svgId="connector1pin" terminalId="connector1terminal"/>
+    </schematicView>
+    <pcbView>
+     <p layer="copper0" svgId="connector1pad"/>
+    </pcbView>
+   </views>
+  </connector>
+ </connectors>
+</module>

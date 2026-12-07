@@ -1,0 +1,22 @@
+{
+  "title": "Waveshare ESP32-S3-Touch-AMOLED-1.75-G",
+  "label": "WS",
+  "family": "microcontroller board",
+  "tags": ["esp32", "waveshare", "amoled", "axp2101"],
+  "description": "Waveshare 1.75 AMOLED GPS board stand-in. AXP2101 charges LiPo from VBUS. Expansion VBUS+GND used for Qi diode-OR inject.",
+  "properties": { "variant": "GPS (-G)" },
+  "pins": [
+    { "name": "BAT+", "type": "male" },
+    { "name": "BAT-", "type": "male" },
+    { "name": "VBUS", "type": "male" },
+    { "name": "GND", "type": "male" },
+    { "name": "3V3", "type": "male" },
+    { "name": "SDA", "type": "male" },
+    { "name": "SCL", "type": "male" }
+  ],
+  "geometry": {
+    "breadboard": { "w": 300, "h": 160, "color": "#222222", "pins": [[25,140],[65,140],[105,140],[145,140],[185,140],[225,140],[265,140]] },
+    "schematic":  { "w": 220, "h": 150, "pins": [[20,30],[20,50],[20,70],[20,90],[200,40],[200,70],[200,100]] },
+    "pcb":        { "w": 180, "h": 100, "padD": 12, "holeD": 4, "pins": [[15,80],[40,80],[65,80],[90,80],[115,80],[140,80],[165,80]] }
+  }
+}

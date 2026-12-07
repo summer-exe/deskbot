@@ -1,0 +1,19 @@
+{
+  "title": "PN532 NFC (I2C)",
+  "label": "NFC",
+  "family": "sensor",
+  "tags": ["nfc", "pn532", "i2c"],
+  "description": "PN532 V3 breakout in I2C mode. Antenna keep clear of AMOLED and speaker magnet.",
+  "properties": { "interface": "I2C" },
+  "pins": [
+    { "name": "VCC", "type": "male" },
+    { "name": "GND", "type": "male" },
+    { "name": "SDA", "type": "male" },
+    { "name": "SCL", "type": "male" }
+  ],
+  "geometry": {
+    "breadboard": { "w": 200, "h": 100, "color": "#0a7a3e", "pins": [[30,80],[70,80],[110,80],[150,80]] },
+    "schematic":  { "w": 140, "h": 90, "pins": [[20,25],[20,55],[120,25],[120,55]] },
+    "pcb":        { "w": 120, "h": 70, "padD": 12, "holeD": 4, "pins": [[20,50],[45,50],[70,50],[95,50]] }
+  }
+}
