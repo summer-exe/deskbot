@@ -3,7 +3,7 @@
  <version>1</version>
  <author>AI (fzkit)</author>
  <date>2026-09-06</date>
- <title>Waveshare ESP32-S3-Touch-AMOLED-1.75-G</title>
+ <title>Waveshare ESP32-S3-Touch-AMOLED-1.75</title>
  <label>WS</label>
  <date>2026-09-30</date>
  <tags>
@@ -14,10 +14,10 @@
  </tags>
  <properties>
   <property name="family">microcontroller board</property>
-  <property name="variant">GPS (-G)</property>
+  <property name="variant">standard (no GPS)</property>
   <property name="package">module</property>
  </properties>
- <description>Stand-in for Waveshare 1.75 AMOLED GPS board: onboard AXP2101 LiPo path, dual mic, IMU. Expansion: 3V3/GND/I2C + one free GPIO. GNSS left off for v1.</description>
+ <description>Stand-in for Waveshare 1.75 AMOLED board (standard): onboard AXP2101 LiPo path, dual mic, IMU. Expansion: 3V3/GND/I2C + one free GPIO.</description>
  <views>
   <iconView>
    <layers image="icon/waveshare-esp32-s3-touch-amoled-.svg"/>
