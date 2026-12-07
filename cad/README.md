@@ -46,6 +46,7 @@ The CAD design uses vendor models for fit checking. They are **not** redistribut
 
 - **Waveshare ESP32-S3-Touch-AMOLED-1.75** (round 1.75" AMOLED touch display board): https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75 (3D model/STEP in the resources section of the wiki).
 - **Adafruit 815**: 16-channel PWM/servo driver (PCA9685) and **Adafruit 1143**: Micro servo MG90D. Both from the official Adafruit CAD repository: https://github.com/adafruit/Adafruit_CAD_Parts (folders `815 Servo Driver 16 Channel` and `1143 Micro Servo - High Torque Metal Gear`).
+- Servo pockets were fit-checked against Adafruit's MG90D model, which has the same body size as the MG90S in the BOM. Buy the MG90S.
 - Stand-in placeholder models (battery, battery cradle, PN532 NFC reader, NTAG disc, boost converter) were generic boxes and are also excluded.
 
 Apache-2.0 applies only to the original deskbot parts in this folder, not to the third-party models above.

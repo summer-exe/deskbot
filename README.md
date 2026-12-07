@@ -12,9 +12,17 @@ A tiny voice-controlled desk robot built on an ESP32-S3 round AMOLED display, wi
 - TikTok: [@summer_exe](https://www.tiktok.com/@summer_exe)
 - YouTube: [@summerrexe](https://www.youtube.com/@summerrexe)
 
-Episodes:
-- [Let's build a deskbot together (TikTok)](https://www.tiktok.com/@summer_exe/video/7716382574347685138)
-- [Let's build a deskbot together (YouTube)](https://www.youtube.com/shorts/icjl83v12TI)
+## Episodes
+
+**Ep 1: building a tiny office for my Bots 👾**
+- [Instagram](https://www.instagram.com/p/DeLLYoLvdRG/)
+- [TikTok](https://www.tiktok.com/@summer_exe/video/7693736739608825096)
+- [YouTube](https://www.youtube.com/shorts/VFrT47wFsHA)
+
+**Ep 2: giving my bots a voice 🗣️**
+- [Instagram](https://www.instagram.com/p/DgoSkuoODFN/)
+- [TikTok](https://www.tiktok.com/@summer_exe/video/7716382574347685138)
+- [YouTube](https://www.youtube.com/shorts/icjl83v12TI)
 
 ## What's inside
 
@@ -25,7 +33,7 @@ Episodes:
 | `firmware/servo_snippet` | PCA9685 servo helper and voice tool definition |
 | `firmware/ble_rssi_test` | Bluetooth signal-strength test between two boards |
 | `hardware/fritzing` | Wiring diagram (`.fzz`) and custom Fritzing parts |
-| `cad` | Body files (coming soon) |
+| [`cad`](cad/) | WIP printable STLs and assembly STEP (vendor models excluded, see [cad/README.md](cad/README.md)) |
 
 ## Hardware (BOM)
 
@@ -50,8 +58,6 @@ Approximate prices in USD, per robot, from AliExpress and Waveshare in Dec 2026 
 
 ¹ The boost board's chip is unknown. Check it holds **≥4.6 V** on the 5 V rail with both servos stalled before trusting it; if it sags, use a stronger boost. Never power servos from the board's 3.3 V rail.
 ² Cheap switches often print an AC rating or an inflated banner number; AC ratings don't carry over to DC.
-
-[cad/](cad/): WIP: printable STLs and a STEP; vendor models excluded, see [cad/README.md](cad/README.md).
 
 ![wiring](docs/wiring.png)
 
