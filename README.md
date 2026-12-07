@@ -51,6 +51,8 @@ Approximate prices in USD, per robot, from AliExpress and Waveshare in Dec 2026 
 ¹ The boost board's chip is unknown. Check it holds **≥4.6 V** on the 5 V rail with both servos stalled before trusting it; if it sags, use a stronger boost. Never power servos from the board's 3.3 V rail.
 ² Cheap switches often print an AC rating or an inflated banner number; AC ratings don't carry over to DC.
 
+[cad/](cad/): WIP: printable STLs and a STEP; vendor models excluded, see [cad/README.md](cad/README.md).
+
 ![wiring](docs/wiring.png)
 
 ## Build and flash
