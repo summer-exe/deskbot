@@ -33,6 +33,7 @@ Episodes:
 - PCA9685 16-channel servo driver + 2× MG90S servos
 - 1S LiPo + fixed 5 V boost converter (servo power only, never from the board's 3.3 V)
 - PN532 NFC reader + NTAG stickers (planned)
+- [cad/](cad/): WIP: printable STLs and a STEP; vendor models excluded, see [cad/README.md](cad/README.md).
 
 ![wiring](docs/wiring.png)
 
