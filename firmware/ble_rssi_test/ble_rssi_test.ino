@@ -1,4 +1,4 @@
-// BLE RSSI distance test for two desk buddy boards.
+// BLE RSSI distance test for two deskbot boards.
 // Flash the SAME sketch to both boards. Each one advertises and scans.
 // Serial 115200 on the board plugged into the Mac:
 //   live line every scan: peer, rssi now, median of last 15

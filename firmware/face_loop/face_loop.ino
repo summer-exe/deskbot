@@ -1,4 +1,4 @@
-// Desk-buddy face loop for Waveshare ESP32-S3-Touch-AMOLED-1.75 (CO5300 QSPI, 466x466).
+// Deskbot face loop for Waveshare ESP32-S3-Touch-AMOLED-1.75 (CO5300 QSPI, 466x466).
 // Display bus/pins/constructor from Waveshare examples/arduino/01_HelloWorld + Mylibrary/pin_config.h.
 // IMU init from Waveshare examples/arduino/04_LVGL_QMI8658_ui (+ gyro per SensorLib QMI8658 examples).
 #include <Arduino.h>

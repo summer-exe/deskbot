@@ -5,7 +5,7 @@
 > - The **NFC belly pocket is still pending** (the body currently has only stand-in geometry for the NFC reader).
 > - Dimensions, part splits and file names may change between revisions. Verify fit before printing a full set.
 
-Exported from the parametric Fusion model `Desk Buddy Rebuild` (revision `r34: quarter-turn twist-lock neck`). All STL files are in **millimetres**, fine mesh refinement, binary format. Each part is exported in its own component coordinates (not in assembly position).
+Exported from the parametric Fusion model `Deskbot Rebuild` (revision `r34: quarter-turn twist-lock neck`). All STL files are in **millimetres**, fine mesh refinement, binary format. Each part is exported in its own component coordinates (not in assembly position).
 
 ## Files
 

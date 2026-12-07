@@ -7,7 +7,7 @@
  .wire{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:5}
 </style>
 <!-- title/subtitle top-LEFT — kept left of x≈520; WS + WS label start at x=640 -->
-<text class="title" x="24" y="28">Desk Buddy ep1</text>
+<text class="title" x="24" y="28">Deskbot ep1</text>
 <text class="small" x="24" y="50">pin-accurate orthogonal · lanes ≥22px · no stacks</text>
 <text class="small" x="24" y="70">USB-C on WS only · boost = servo power · PCA @0x60 · PN532</text>
 

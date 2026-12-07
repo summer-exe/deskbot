@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Post Mina's work status to the desk buddy (ntfy.sh topic from ntfy_topic.txt next to this script).
+# Post Mina's work status to the deskbot (ntfy.sh topic from ntfy_topic.txt next to this script).
 # usage: mina_status.sh <thinking|typing|wait|done|idle> "short text"
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"

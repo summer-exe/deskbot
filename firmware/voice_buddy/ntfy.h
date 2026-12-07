@@ -58,7 +58,7 @@ static void task(void *) {
       c.stop(); delay(backoff); backoff = min<uint32_t>(backoff * 2, 120000); continue; }
     Serial.printf("work: ntfy TLS up in %lu ms (int free %u -> %u)\n", (unsigned long)(millis() - t0), (unsigned)heapIn, (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     // HTTP/1.0 => no chunked encoding: one JSON object per line until the server closes
-    String req = String("GET /") + NTFY_TOPIC + "/json HTTP/1.0\r\nHost: ntfy.sh\r\nUser-Agent: mina-desk-buddy\r\nAccept: application/x-ndjson\r\n\r\n";
+    String req = String("GET /") + NTFY_TOPIC + "/json HTTP/1.0\r\nHost: ntfy.sh\r\nUser-Agent: mina-deskbot\r\nAccept: application/x-ndjson\r\n\r\n";
     c.print(req);
     for (size_t i = 0; i < req.length(); i++) req[i] = 0;   // topic not kept around
     size_t n = 0; bool headers = true; int status = 0; uint32_t last = millis(), upAt = 0;

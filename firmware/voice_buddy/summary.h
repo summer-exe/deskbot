@@ -54,7 +54,7 @@ static void sessionEnd() {
   if (!active) return; active = false;
   if (!nTurns) return;
   if (!nGood) { Serial.printf("summary: session skipped (%lu turns, all junk)\n", (unsigned long)nTurns); return; }
-  String head = "{\"device\":\"desk-buddy\",\"session_seconds\":"; head += String((millis() - startMs) / 1000);
+  String head = "{\"device\":\"deskbot\",\"session_seconds\":"; head += String((millis() - startMs) / 1000);
   head += ",\"started\":\""; head += started; head += "\",\"turns\":[";
   size_t bl = head.length() + len + 4;
   char *b = (char *)heap_caps_malloc(bl, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT); if (!b) { Serial.println("summary: no memory"); return; }

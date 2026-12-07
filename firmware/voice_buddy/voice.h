@@ -1,4 +1,4 @@
-// Grok Voice realtime session (wss://api.x.ai/v1/realtime) for the desk buddy.
+// Grok Voice realtime session (wss://api.x.ai/v1/realtime) for the deskbot.
 // Binary transport, PCM16 16 kHz both ways, server VAD, Mina persona. Secrets come from secrets.h (generated, never logged).
 #pragma once
 #include <WiFi.h>
@@ -140,7 +140,7 @@ static bool sendSessionUpdate() {
        "\"transcription\":{\"model\":\"grok-transcribe\"}},"
        "\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":16000},\"transport\":\"binary\"}},"
        "\"tools\":[{\"type\":\"function\",\"name\":\"move_servo\","
-       "\"description\":\"Move one of the desk buddy's two hobby servos (PCA9685 channel 0 or 1). Use when the user asks to move/test motor 0 or 1, "
+       "\"description\":\"Move one of the deskbot's two hobby servos (PCA9685 channel 0 or 1). Use when the user asks to move/test motor 0 or 1, "
        "e.g. '모터 0번 움직여봐' or 'move motor 1'. Default action is wiggle (center, +25, -25, center). Motion is limited to +/-30 degrees from center.\","
        "\"parameters\":{\"type\":\"object\",\"properties\":{"
        "\"channel\":{\"type\":\"integer\",\"enum\":[0,1],\"description\":\"Servo channel: 0 or 1\"},"
@@ -342,11 +342,11 @@ static void task(void *) {
       static const char *tl = "{\"type\":\"conversation.item.create\",\"item\":{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\","
         "\"text\":\"(audio test) Please tell me a calm story about a small desk robot, about 40 seconds long, in English.\"}]}}";
       static const char *ts = "{\"type\":\"conversation.item.create\",\"item\":{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\","
-        "\"text\":\"[TEST] This is an automated desk-buddy webhook test turn, not a real conversation. Reply with one short sentence: test received.\"}]}}";
+        "\"text\":\"[TEST] This is an automated deskbot webhook test turn, not a real conversation. Reply with one short sentence: test received.\"}]}}";
       static const char *tm = "{\"type\":\"conversation.item.create\",\"item\":{\"type\":\"message\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\","
         "\"text\":\"모터 0번 움직여봐\"}]}}";
       const char *tj = testMotor ? tm : testShort ? ts : tl;
-      if (testShort) userText = "[TEST] automated desk-buddy webhook test turn (not a real conversation)";
+      if (testShort) userText = "[TEST] automated deskbot webhook test turn (not a real conversation)";
       if (testMotor) userText = "[TEST] 모터 0번 움직여봐 (injected servo function-call test)";
       testShort = false; testMotor = false;
       static const char *rc = "{\"type\":\"response.create\"}";

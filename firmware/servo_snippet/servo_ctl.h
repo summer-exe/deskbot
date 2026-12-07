@@ -120,7 +120,7 @@ String servoHandleCall(const String& args) {
 // Add this object to the "tools" array in session.update:
 static const char* SERVO_TOOL_JSON = R"JSON(
 {"type":"function","name":"move_servo",
- "description":"Move one of the desk buddy's servo motors. Use when the user says e.g. '모터 0번 움직여봐', '모터 1번 움직여봐', 'move motor 0'. Default action is wiggle.",
+ "description":"Move one of the deskbot's servo motors. Use when the user says e.g. '모터 0번 움직여봐', '모터 1번 움직여봐', 'move motor 0'. Default action is wiggle.",
  "parameters":{"type":"object","properties":{
    "channel":{"type":"integer","enum":[0,1]},
    "action":{"type":"string","enum":["wiggle","center","angle"]},

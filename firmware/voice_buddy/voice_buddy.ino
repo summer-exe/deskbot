@@ -1,4 +1,4 @@
-// Desk buddy voice firmware (phase 1) for Waveshare ESP32-S3-Touch-AMOLED-1.75.
+// Deskbot voice firmware (phase 1) for Waveshare ESP32-S3-Touch-AMOLED-1.75.
 // Face loop + tilt (convex-lens) + dizzy-on-shake from face_loop, plus a Grok Voice realtime session ("Mina")
 // using the on-board ES7210 mics and ES8311 speaker. Face shows conversation states.
 #include <Arduino.h>
