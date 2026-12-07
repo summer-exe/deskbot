@@ -3,7 +3,7 @@
  <version>1</version>
  <author>AI (fzkit)</author>
  <date>2026-09-06</date>
- <title>Waveshare ESP32-S3-Touch-AMOLED-1.75-G</title>
+ <title>Waveshare ESP32-S3-Touch-AMOLED-1.75</title>
  <label>WS</label>
  <date>2026-09-30</date>
  <tags>
@@ -14,9 +14,9 @@
  </tags>
  <properties>
   <property name="family">microcontroller board</property>
-  <property name="variant">GPS (-G)</property>
+  <property name="variant">standard (no GPS)</property>
  </properties>
- <description>Waveshare 1.75 AMOLED GPS board stand-in. AXP2101 charges LiPo from VBUS. Expansion VBUS+GND used for Qi diode-OR inject.</description>
+ <description>Waveshare 1.75 AMOLED board (standard) stand-in. AXP2101 charges LiPo from VBUS. Expansion VBUS+GND used for Qi diode-OR inject.</description>
  <views>
   <iconView>
    <layers image="icon/waveshare-esp32-s3-touch-amoled-.svg"/>

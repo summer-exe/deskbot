@@ -1,10 +1,10 @@
 {
-  "title": "Waveshare ESP32-S3-Touch-AMOLED-1.75-G",
+  "title": "Waveshare ESP32-S3-Touch-AMOLED-1.75",
   "label": "WS",
   "family": "microcontroller board",
   "tags": ["esp32", "waveshare", "amoled", "axp2101"],
-  "description": "Stand-in for Waveshare 1.75 AMOLED GPS board: onboard AXP2101 LiPo path, dual mic, IMU. Expansion: 3V3/GND/I2C + one free GPIO. GNSS left off for v1.",
-  "properties": { "variant": "GPS (-G)", "package": "module" },
+  "description": "Stand-in for Waveshare 1.75 AMOLED board (standard): onboard AXP2101 LiPo path, dual mic, IMU. Expansion: 3V3/GND/I2C + one free GPIO.",
+  "properties": { "variant": "standard (no GPS)", "package": "module" },
   "pins": [
     { "name": "BAT+", "type": "male" },
     { "name": "BAT-", "type": "male" },

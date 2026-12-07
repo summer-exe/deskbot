@@ -16,7 +16,7 @@
     <text x="180" y="270" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
           font-size="15" font-weight="700" fill="#e5e7eb">WS ESP32-S3</text>
     <text x="180" y="290" text-anchor="middle" font-family="Droid Sans, DejaVu Sans, sans-serif"
-          font-size="13" font-weight="700" fill="#93c5fd">AMOLED 1.75-G</text>
+          font-size="13" font-weight="700" fill="#93c5fd">AMOLED 1.75</text>
 
     <!-- Small status LEDs -->
     <circle cx="95" cy="70" r="5" fill="#22c55e" stroke="#14532d" stroke-width="1"/>
