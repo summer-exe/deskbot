@@ -77,7 +77,25 @@ arduino-cli compile --upload -p <port> \
 
 `face_loop` needs no keys, so start there if you just want the eyes.
 
-Edit `firmware/voice_buddy/persona.txt` / `persona.h` to give your robot its own personality.
+The voice firmware draws the face rotated **90° clockwise** so the USB-C port sits at the **bottom**. Tilt still follows the board: lean the robot and the eyes shift the same way they would with the port at the bottom. Set `DISPLAY_ROT_CW90` to `0` in `firmware/voice_buddy/voice_buddy.ino` to restore the original orientation.
+
+Edit `firmware/voice_buddy/persona.txt` / `persona.h` to give your robot its own personality. Wake name, voice, and mDNS hostname live at the top of `firmware/voice_buddy/voice.h` (`BOT_WAKE_NAME`, `BOT_WAKE_NAME_KO`, `BOT_KEYTERMS`, `XAI_VOICE`, `OTA_HOSTNAME`). The robot replies only when the transcript mentions that wake name.
+
+### Wi-Fi OTA updates
+
+After the first USB flash, `voice_buddy` serves a small HTTP updater on port **8080** (mDNS name `deskbot.local` by default):
+
+- `GET /info` — JSON with hostname, voice, IP, and free heap
+- `POST /update` — multipart firmware upload; the board reboots on success
+
+Find the device, then push a new app image (the `.bin` produced by the compile above, not a merged flash image):
+
+```bash
+curl http://<device-ip>:8080/info
+curl -F "firmware=@<app>.bin" http://<device-ip>:8080/update
+```
+
+You can also use `http://deskbot.local:8080` when mDNS works on your network. During an update the voice WebSocket is closed so the upload is not competing with the realtime session. Keep USB flashing as a fallback if an OTA image fails to boot.
 
 ## Credits
 
