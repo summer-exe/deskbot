@@ -1,6 +1,6 @@
 # Deskbot 👾
 
-> **Work in progress.** The body CAD and the NFC "belly boop" feature are not final yet, so the code and files here will keep changing.
+> **Work in progress.** The body CAD is not final yet, so the files here will keep changing. NFC belly-bump firmware is in `firmware/voice_buddy`; the printed belly pocket is still pending.
 
 A tiny voice-controlled desk robot built on an ESP32-S3 round AMOLED display, with fluid animated eyes, Grok Voice conversation, and servo motion. From the "building a tiny office for my Bots" series.
 
@@ -29,7 +29,7 @@ A tiny voice-controlled desk robot built on an ESP32-S3 round AMOLED display, wi
 | Folder | Contents |
 | --- | --- |
 | `firmware/face_loop` | Standalone eye animation demo (no network, no keys) |
-| `firmware/voice_buddy` | Full firmware: animated face + Grok Voice + servo control |
+| `firmware/voice_buddy` | Full firmware: animated face + Grok Voice + servo control + NFC belly-bump |
 | `firmware/servo_snippet` | PCA9685 servo helper and voice tool definition |
 | `firmware/ble_rssi_test` | Bluetooth signal-strength test between two boards |
 | `hardware/fritzing` | Wiring diagram (`.fzz`) and custom Fritzing parts |
@@ -96,6 +96,18 @@ curl -F "firmware=@<app>.bin" http://<device-ip>:8080/update
 ```
 
 You can also use `http://deskbot.local:8080` when mDNS works on your network. During an update the voice WebSocket is closed so the upload is not competing with the realtime session. Keep USB flashing as a fallback if an OTA image fails to boot.
+
+### NFC belly-bump
+
+Optional PN532 V3 reader plus an NTAG213 sticker on each robot. When two bots bump bellies, the reader on one bot sees the other bot's sticker and plays a short face + arm reaction. If no PN532 is found at boot, NFC stays off and the rest of the firmware runs as usual.
+
+**Wiring.** The PN532 shares the servo I2C bus with the PCA9685: **SDA GPIO 18**, **SCL GPIO 16**, **3.3 V VCC**, and **GND**. Do not use 5 V. On the PN532 V3, set the mode switches to I2C: **SEL0 = 1**, **SEL1 = 0**. The PCA9685 stays at `0x40`; the PN532 is `0x24`.
+
+**Stickers.** Write `MINA`, `HARU`, or `TONY` onto an NTAG213 sticker with any phone NFC app (plain text or an NDEF Text record both work; matching is case-insensitive). A blank sticker also works: the bot treats it as an unknown bump. Set this robot's own tag name with `BOT_NFC_ID` in `firmware/voice_buddy/voice_buddy.ino` (default `"mina"`). A bot ignores a tag that carries its own name.
+
+**Placement.** Stick each NTAG213 slightly offset from that robot's own PN532 coil so the reader is less likely to keep seeing its own sticker. Bump the two bellies together so the other robot's sticker passes over the coil.
+
+Reactions last about 2.6 s: Mina gets a joy face and a dual-arm wave, Haru a joy face with wave + raise, Tony a joy face with salute + raise, and a blank or unknown tag a brief startled look then joy with both arms raised. Serial keys `n` / `i` / `h` / `y` simulate unknown / Mina / Haru / Tony bumps without NFC hardware.
 
 ## Credits
 

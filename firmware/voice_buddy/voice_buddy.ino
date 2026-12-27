@@ -17,6 +17,10 @@
 #include "voice.h"
 #include "ntfy.h"          // work state + direct ntfy.sh client
 #include "ota.h"           // Wi-Fi HTTP OTA + mDNS on port 8080
+#ifndef BOT_NFC_ID
+#define BOT_NFC_ID "mina"  // this bot's NFC belly-tag name (own tag is ignored)
+#endif
+#include "nfc.h"           // PN532 belly-bump reader on the shared servo bus Wire1 (SDA18/SCL16)
 #include "narrowfont.h"    // Roboto Condensed 18 px, 4-bit alpha, proportional (gen_font.py)
 SET_LOOP_TASK_STACK_SIZE(16 * 1024);   // render + overlays + long status printf exceeded the default 8 KB
 
@@ -180,6 +184,7 @@ void setup() {
     xTaskCreatePinnedToCore(imuTask, "imu", 4096, nullptr, 3, nullptr, 0);
   }
   servo::begin();     // I2C scans (internal bus read-only) + PCA9685 on its own bus Wire1 SDA18/SCL16; nothing driven at boot; task core 1 prio 1
+  nfc::begin();       // PN532 at 0x24 on the same Wire1 bus (shared via servo bus mutex); disabled cleanly if absent; task core 1 prio 1
   if (aok) xTaskCreatePinnedToCore(audio::task, "audio", 8192, nullptr, 6, nullptr, 0);
   else { strlcpy(voice::errMsg, "audio init", sizeof(voice::errMsg)); voice::setState(VS_ERROR); }
   // prio 3 > loop()'s 1: the socket is drained as soon as data arrives (at equal prio, render+push (~30 ms/frame) delayed reads,
@@ -233,6 +238,36 @@ static void applyState(uint32_t t) {
   }
   mouthOpen += (talk - mouthOpen) * (talk > mouthOpen ? 0.7f : 0.3f);
   if (s != VS_TALKING) mouthOpen *= 0.8f;
+}
+
+// ---- NFC belly-bump reaction: ~2.6 s face overlay on top of whatever applyState() chose, then back to normal ----
+static const uint32_t BUMP_MS = 2600, BUMP_STARTLE_MS = 350;
+static bool bumpActive = false; static uint32_t bumpAt = 0; static nfc::Peer bumpPeer = nfc::PEER_NONE;
+static void bellyBump(nfc::Peer p) {
+  bumpActive = true; bumpAt = millis(); bumpPeer = p;
+  const char *e0 = nullptr, *e1 = nullptr;
+  switch (p) {
+    case nfc::PEER_MINA:   // joy + cheerful wave with both arms
+      e0 = servo::request(0, servo::A_WAVE); e1 = servo::request(1, servo::A_WAVE);
+      Serial.println("nfc: belly bump -> mina"); break;
+    case nfc::PEER_HARU:   // joy + playful wave (ch0) and raise (ch1)
+      e0 = servo::request(0, servo::A_WAVE); e1 = servo::request(1, servo::A_RAISE);
+      Serial.println("nfc: belly bump -> haru"); break;
+    case nfc::PEER_TONY:   // joy + crisp salute (ch0) and raise (ch1)
+      e0 = servo::request(0, servo::A_SALUTE); e1 = servo::request(1, servo::A_RAISE);
+      Serial.println("nfc: belly bump -> tony"); break;
+    default:               // unknown / blank sticker: startled blink, then joy + both arms raise
+      e0 = servo::request(0, servo::A_RAISE); e1 = servo::request(1, servo::A_RAISE);
+      Serial.println("nfc: belly bump -> unknown"); break;
+  }
+  if (e0 || e1) Serial.printf("nfc: arms ch0 %s, ch1 %s (face reaction still plays)\n", e0 ? e0 : "queued", e1 ? e1 : "queued");
+}
+static void applyBumpOverlay(uint32_t t) {
+  if (!bumpActive) return;
+  uint32_t el = t - bumpAt;
+  if (el >= BUMP_MS) { bumpActive = false; return; }
+  if (bumpPeer == nfc::PEER_UNKNOWN && el < BUMP_STARTLE_MS) { if (pStartled >= 0) anim.lockPose = pStartled; }
+  else if (pJoy >= 0) anim.lockPose = pJoy;
 }
 
 static int px0 = 0, py0 = 0, px1 = 0, py1 = 0;
@@ -310,6 +345,8 @@ void loop() {
     if (s.dizzy && dizzyIdx >= 0) anim.forcePose = dizzyIdx;
   }
   applyState(t);
+  { nfc::Peer bp; if (nfc::pollEvent(bp)) bellyBump(bp); }
+  applyBumpOverlay(t);
   uint32_t tr0 = micros();
   face::Eye L, R, M;
   face::frame(anim, t, L, R);
@@ -407,6 +444,11 @@ void loop() {
     if (ch == 'm') { voice::testMotor = true; voice::testReq = true; }   // voice function-call test: injects "모터 0번 움직여봐"
     if (ch == 't') voice::testReq = true;
     if (ch == 'w') { voice::testShort = true; voice::testReq = true; }
+    // NFC belly-bump simulation (works without a PN532): 'n' unknown, 'i' mina, 'h' haru, 'y' tony
+    if (ch == 'n') { Serial.println("serial: n simulate bump unknown"); nfc::simulate(nfc::PEER_UNKNOWN); }
+    if (ch == 'i') { Serial.println("serial: i simulate bump mina"); nfc::simulate(nfc::PEER_MINA); }
+    if (ch == 'h') { Serial.println("serial: h simulate bump haru"); nfc::simulate(nfc::PEER_HARU); }
+    if (ch == 'y') { Serial.println("serial: y simulate bump tony"); nfc::simulate(nfc::PEER_TONY); }
     if (ch == 'd' && !audio::dumpWant) {
       if (!audio::dumpBuf) audio::dumpBuf = (int16_t *)heap_caps_malloc(16000 * 3 * 8, MALLOC_CAP_SPIRAM);
       if (audio::dumpBuf) { audio::dumpFrames = 0; audio::dumpWant = 16000 * 3; Serial.println("dump: capturing 3 s"); }
