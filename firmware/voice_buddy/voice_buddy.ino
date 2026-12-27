@@ -16,13 +16,29 @@
 #include "esp_heap_caps.h"
 #include "voice.h"
 #include "ntfy.h"          // work state + direct ntfy.sh client
+#include "ota.h"           // Wi-Fi HTTP OTA + mDNS on port 8080
 #include "narrowfont.h"    // Roboto Condensed 18 px, 4-bit alpha, proportional (gen_font.py)
 SET_LOOP_TASK_STACK_SIZE(16 * 1024);   // render + overlays + long status printf exceeded the default 8 KB
 
-// ---- IMU -> screen axis mapping (unchanged from face_loop) ----
+// ---- display rotation ----
+// The face is rendered in a logical frame and rotated 90 deg CLOCKWISE when pushed to the panel, so the
+// USB-C port (on the panel's native LEFT side, seen from the front) ends up at the bottom of the face.
+// Logical (lx, ly) -> panel (465 - ly, lx). Set to 0 to restore the original orientation.
+#define DISPLAY_ROT_CW90 1
+
+// ---- IMU -> screen axis mapping ----
+// Panel mapping (face_loop): screen X = -accel Y, screen Y = +accel X.
+// With the 90 deg CW rotation the logical axes are: logical X (right) = panel down = +accel X,
+// logical Y (down) = panel left = +accel Y. Roll is computed from the same accel vector, so it follows.
+#if DISPLAY_ROT_CW90
+#define AXIS_SWAP_XY 0
+#define AXIS_SIGN_X  (+1)
+#define AXIS_SIGN_Y  (+1)
+#else
 #define AXIS_SWAP_XY 1
 #define AXIS_SIGN_X  (-1)
 #define AXIS_SIGN_Y  (+1)
+#endif
 #define SHAKE_DIZZY  1
 #define SHAKE_THRESH 8.f
 #define IMU_HZ       200
@@ -45,6 +61,29 @@ Arduino_DataBus *bus = new Arduino_ESP32QSPI(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SD
 Arduino_CO5300 *gfx = new Arduino_CO5300(bus, LCD_RESET, 0, LCD_WIDTH, LCD_HEIGHT, 6, 0, 0, 0);
 
 static uint16_t *buf = nullptr;
+#if DISPLAY_ROT_CW90
+static uint16_t *rotBuf = nullptr;   // rotated copy of the region being pushed (panel order)
+// Push a logical-frame region (x, y, w, h) rotated 90 deg CW onto the panel.
+// Callers pass even x, even w and even y; h must be even too (band push adds one row) so the panel
+// window stays even-aligned (CO5300).
+static void pushRotCW90(int x, int y, const uint16_t *src, int w, int h) {
+  const int N = LCD_WIDTH;
+  int px0 = N - (y + h), px1 = N - y;          // panel columns [px0, px1); even when y and h are even
+  int qw = px1 - px0, qh = w;                  // panel rows [x, x + w)
+  for (int r = 0; r < qh; r++) {
+    int lx = x + r;                            // panel row -> logical x
+    uint16_t *o = rotBuf + r * qw;
+    for (int c = 0; c < qw; c++) {
+      int ly = N - 1 - (px0 + c);              // panel column -> logical y
+      o[c] = src[(ly - y) * w + (lx - x)];
+    }
+  }
+  gfx->draw16bitRGBBitmap(px0, x, rotBuf, qw, qh);
+}
+#define PUSH_DISPLAY(x, y, b, w, h) pushRotCW90((x), (y), (b), (w), (h))
+#else
+#define PUSH_DISPLAY(x, y, b, w, h) gfx->draw16bitRGBBitmap((x), (y), (b), (w), (h))
+#endif
 static face::Anim anim;
 static face::Tilt tilt;
 static SensorQMI8658 qmi;
@@ -115,6 +154,11 @@ void setup() {
   buf = (uint16_t *)ps_malloc(LCD_WIDTH * LCD_HEIGHT * 2);
   if (!buf) buf = (uint16_t *)malloc(LCD_WIDTH * LCD_HEIGHT * 2);
   if (!buf) { Serial.println("framebuffer alloc failed"); while (1) delay(1000); }
+#if DISPLAY_ROT_CW90
+  rotBuf = (uint16_t *)ps_malloc(LCD_WIDTH * LCD_HEIGHT * 2);
+  if (!rotBuf) { Serial.println("rotation buffer alloc failed"); while (1) delay(1000); }
+  Serial.println("display: rotated 90 deg CW (USB-C at bottom)");
+#endif
   face::rng = esp_random();
   dizzyIdx = poseIdx("dizzy"); pJoy = poseIdx("joy"); pSkeptical = poseIdx("skeptical"); pUnimpressed = poseIdx("unimpressed");
   pSleepy = poseIdx("sleepy"); pShifty = poseIdx("shifty"); pStartled = poseIdx("startled"); pIdle = poseIdx("idle");
@@ -143,6 +187,7 @@ void setup() {
   // The task blocks (delay/socket waits) whenever idle, so the face still gets the rest of core 1.
   xTaskCreatePinnedToCore(voice::task, "voice", 12288, nullptr, 3, nullptr, 1);
   summary::begin();   // session transcript webhook: core 1, prio 1 (never on the audio path)
+  xTaskCreatePinnedToCore(ota::task, "ota", 8192, nullptr, 1, nullptr, 1);   // Wi-Fi OTA HTTP server: core 1, prio 1
   // work-status feed: core 1, prio 1 (= loop). NOT core 0: its TLS handshake (RSA chain verify, seconds of CPU) at prio 1 on core 0
   // starved IDLE0 next to the audio task and tripped the task watchdog (only IDLE0 is watched). Audio (core 0, prio 6) is untouched.
 #if ENABLE_NTFY
@@ -306,7 +351,7 @@ void loop() {
     if (wantDot) dotFill(buf, w, h, x0, y0);   // face rect overlapping the dot: keep the dot on top (no-op otherwise)
     bandFill(buf, w, h, x0, y0);               // same for the work-status text
     tp0 = micros();
-    gfx->draw16bitRGBBitmap(x0, y0, buf, w, h);
+    PUSH_DISPLAY(x0, y0, buf, w, h);
     tp1 = micros();
     accArea += w * h;
   }
@@ -317,20 +362,25 @@ void loop() {
     face::fill(L, db, dw, dh, DOT_X0, DOT_Y0, faceColor); face::fill(R, db, dw, dh, DOT_X0, DOT_Y0, faceColor);
     if (showMouth) face::fill(M, db, dw, dh, DOT_X0, DOT_Y0, faceColor);
     if (wantDot) dotFill(db, dw, dh, DOT_X0, DOT_Y0);
-    gfx->draw16bitRGBBitmap(DOT_X0, DOT_Y0, db, dw, dh);
+    PUSH_DISPLAY(DOT_X0, DOT_Y0, db, dw, dh);
     int lit = 0; for (int i = 0; i < dw * dh; i++) lit += db[i] == DOT_COLOR;
     dotShown = wantDot; dotDraws++;
     Serial.printf("dot: %s (overlay %dx%d at %d,%d, green px %d, ws %s session %s uplink %d)\n", wantDot ? "on" : "off", dw, dh, DOT_X0, DOT_Y0, lit,
                   voice::wsOpen ? "open" : "closed", voice::sessionReady ? "ready" : "-", (int)audio::uplinkEnabled);
   }
   if (bandChange) {   // own small push: black + face pixels in that strip + text on top (no stray pixels when it changes/clears)
-    if (!bandPush) bandPush = (uint16_t *)heap_caps_malloc(BAND_W * BAND_H * 2, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+#if DISPLAY_ROT_CW90
+    const int bandPH = BAND_H + 1;   // 22 rows: BAND_H is 21 (odd); the extra row below is plain face/background
+#else
+    const int bandPH = BAND_H;
+#endif
+    if (!bandPush) bandPush = (uint16_t *)heap_caps_malloc(BAND_W * (BAND_H + 1) * 2, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
     if (bandPush) {
-      memset(bandPush, 0, BAND_W * BAND_H * 2);
-      face::fill(L, bandPush, BAND_W, BAND_H, BAND_X0, BAND_Y0, faceColor); face::fill(R, bandPush, BAND_W, BAND_H, BAND_X0, BAND_Y0, faceColor);
-      if (showMouth) face::fill(M, bandPush, BAND_W, BAND_H, BAND_X0, BAND_Y0, faceColor);
-      bandFill(bandPush, BAND_W, BAND_H, BAND_X0, BAND_Y0);
-      gfx->draw16bitRGBBitmap(BAND_X0, BAND_Y0, bandPush, BAND_W, BAND_H);
+      memset(bandPush, 0, BAND_W * bandPH * 2);
+      face::fill(L, bandPush, BAND_W, bandPH, BAND_X0, BAND_Y0, faceColor); face::fill(R, bandPush, BAND_W, bandPH, BAND_X0, BAND_Y0, faceColor);
+      if (showMouth) face::fill(M, bandPush, BAND_W, bandPH, BAND_X0, BAND_Y0, faceColor);
+      bandFill(bandPush, BAND_W, bandPH, BAND_X0, BAND_Y0);
+      PUSH_DISPLAY(BAND_X0, BAND_Y0, bandPush, BAND_W, bandPH);
       bandDraws++;
       if (ws.seq != bandLastSeq) {   // log once per new message (not per scroll step)
         bandLastSeq = ws.seq; int lit = 0; for (int i = 0; i < BAND_W * BAND_H; i++) lit += band[i] != 0;

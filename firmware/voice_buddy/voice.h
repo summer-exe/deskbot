@@ -12,7 +12,22 @@
 
 #define XAI_HOST          "api.x.ai"
 #define XAI_MODEL         "grok-voice-latest"
+// Easy-to-change identity defaults. Keep BOT_KEYTERMS in sync with the wake names.
+#ifndef XAI_VOICE
 #define XAI_VOICE         "eve"
+#endif
+#ifndef OTA_HOSTNAME
+#define OTA_HOSTNAME      "deskbot"          // mDNS name: http://deskbot.local:8080
+#endif
+#ifndef BOT_WAKE_NAME
+#define BOT_WAKE_NAME     "Mina"             // ASCII wake name (case-insensitive word match)
+#endif
+#ifndef BOT_WAKE_NAME_KO
+#define BOT_WAKE_NAME_KO  "미나"             // optional extra substring; set to "" to disable
+#endif
+#ifndef BOT_KEYTERMS
+#define BOT_KEYTERMS      "[\"Mina\",\"미나\"]"  // grok-transcribe hints for the wake names
+#endif
 #define IDLE_CLOSE_MS     15000   // close the socket after 15 s idle (no user speech, no reply playing) -- cost control
 #define PREROLL_BYTES     (16000 * 2 * 3 / 2)   // keep 1.5 s of mic audio while closed, sent after (re)connect
 #define UPLINK_BYTES      2048    // 64 ms per binary frame
@@ -23,7 +38,7 @@ static const char *VS_NAME[] = { "boot", "connecting", "idle", "listening", "thi
 namespace voice {
 static volatile VState state = VS_BOOT;
 static volatile uint32_t stateMs = 0;
-static volatile bool wsOpen = false, sessionReady = false;
+static volatile bool wsOpen = false, sessionReady = false, otaBusy = false;
 static volatile uint32_t stUp = 0, stDown = 0, stUpSkip = 0;   // bytes since last status
 static uint32_t lastRx = 0;
 static int lastHttp = 0; static char errMsg[96] = "";
@@ -131,13 +146,42 @@ static void jesc(String &o, const char *s) {
   }
 }
 
+// Name-gated wake check: reply only when addressed by name (ASCII word boundary or optional extra substring).
+static bool isAsciiWordChar(char c) {
+  return (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
+}
+static bool hasWord(const String &lo, const char *word) {
+  const char *s = lo.c_str(); size_t wl = strlen(word);
+  if (!wl) return false;
+  for (const char *p = strstr(s, word); p; p = strstr(p + 1, word)) {
+    bool leftOk  = (p == s) || !isAsciiWordChar(p[-1]);
+    bool rightOk = !isAsciiWordChar(p[wl]);
+    if (leftOk && rightOk) return true;
+  }
+  return false;
+}
+static void asciiLowerInPlace(String &s) {
+  for (size_t i = 0; i < s.length(); i++) {
+    char c = s[i];
+    if (c >= 'A' && c <= 'Z') s.setCharAt(i, (char)(c + 32));
+  }
+}
+static bool mentionsMyName(const String &raw) {
+  if (!raw.length()) return false;
+  if (BOT_WAKE_NAME_KO[0] && strstr(raw.c_str(), BOT_WAKE_NAME_KO) != nullptr) return true;
+  String lo = raw; asciiLowerInPlace(lo);
+  String name = BOT_WAKE_NAME; asciiLowerInPlace(name);
+  return hasWord(lo, name.c_str());
+}
+static String lastAsrItemId;
+
 static bool sendSessionUpdate() {
   String j; j.reserve(4096);
   j += "{\"type\":\"session.update\",\"session\":{\"voice\":\"" XAI_VOICE "\",\"instructions\":\"";
   jesc(j, MINA_INSTRUCTIONS);
-  j += "\",\"turn_detection\":{\"type\":\"server_vad\"},\"reasoning\":{\"effort\":\"none\"},\"resumption\":{\"enabled\":true},"
+  j += "\",\"turn_detection\":{\"type\":\"server_vad\",\"create_response\":false},\"reasoning\":{\"effort\":\"none\"},\"resumption\":{\"enabled\":true},"
        "\"audio\":{\"input\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":16000},\"transport\":\"binary\","
-       "\"transcription\":{\"model\":\"grok-transcribe\"}},"
+       "\"transcription\":{\"model\":\"grok-transcribe\",\"keyterms\":" BOT_KEYTERMS "}},"
        "\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":16000},\"transport\":\"binary\"}},"
        "\"tools\":[{\"type\":\"function\",\"name\":\"move_servo\","
        "\"description\":\"Move one of the deskbot's two hobby servos (PCA9685 channel 0 or 1). Use when the user asks to move/test motor 0 or 1, "
@@ -185,7 +229,21 @@ static void handleEvent(const char *js) {
   } else if (!strcmp(t, "input_audio_buffer.speech_stopped")) {
     lastActivity = millis(); tStop = millis(); setState(VS_THINKING);
   } else if (!strcmp(t, "conversation.item.input_audio_transcription.completed")) {
-    String x; if (jstr(js, "transcript", x) && x != userText) { userText = x; }
+    String x, iid; jstr(js, "transcript", x); jstr(js, "item_id", iid);
+    if (iid.length() && iid == lastAsrItemId) return;
+    if (iid.length()) lastAsrItemId = iid;
+    userText = x; lastActivity = millis();
+    if (!x.length()) { if (!responseActive && !audio::playing) setState(VS_IDLE); return; }
+    if (mentionsMyName(x)) {
+      Serial.printf("asr: \"%s\" -> MATCH (triggering response)\n", x.c_str());
+      if (!responseActive) {
+        static const char *rc = "{\"type\":\"response.create\"}";
+        ws.sendText(rc, strlen(rc));
+      }
+    } else {
+      Serial.printf("asr: \"%s\" -> ignored (not addressed)\n", x.c_str());
+      if (!responseActive && !audio::playing) setState(VS_IDLE);
+    }
   } else if (!strcmp(t, "response.created")) {
     dropAudio = false; responseActive = true; audio::drainAll = false; minaText = ""; firstAudio = true; lastRx = millis();
     audio::respStart = true; rsDownGapMax = 0; lastDownMs = 0;
@@ -298,6 +356,7 @@ static void task(void *) {
   uint8_t *ub = (uint8_t *)heap_caps_malloc(UPLINK_BYTES, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
   uint32_t backoff = 1000, nextTry = 0; bool want = true;   // connect once at boot
   for (;;) {
+    if (otaBusy) { if (wsOpen) wsDown("ota update"); delay(50); continue; }
     wifiUp();
     if (WiFi.status() != WL_CONNECTED) { delay(5000); continue; }
     if (!wsOpen) {
